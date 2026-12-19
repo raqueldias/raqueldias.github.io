@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dias Lab | AI for Biological &amp; Biomedical Discovery — University of Florida</title>
+  <meta name="description" content="The Dias Lab at the University of Florida (PI: Raquel Dias, Ph.D.) develops explainable AI and deep learning methods for protein structure-function, complex genetic diseases, multi-omics integration, and synthetic biology." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#071426',
+              900: '#0B1F3A',
+              800: '#12315B',
+              700: '#1D4ED8',
+            },
+            accent: {
+              500: '#EA580C',
+              600: '#C2410C',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .card-lift {
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .card-lift:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 35px -12px rgba(11, 31, 58, 0.14);
+      border-color: rgba(29, 78, 216, 0.35);
+    }
+    .hero-pattern {
+      background-color: #0B1F3A;
+      background-image:
+        radial-gradient(at 15% 20%, rgba(29, 78, 216, 0.32) 0px, transparent 50%),
+        radial-gradient(at 85% 15%, rgba(234, 88, 12, 0.18) 0px, transparent 45%),
+        radial-gradient(at 70% 85%, rgba(14, 165, 233, 0.20) 0px, transparent 50%);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-blue-100 selection:text-navy-900">
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="#top" class="flex items-center gap-3 group">
+          <div class="w-9 h-9 rounded-lg bg-navy-900 text-white font-display font-bold text-sm flex items-center justify-center shadow-sm group-hover:bg-blue-700 transition">
+            DL
+          </div>
+          <div class="leading-tight">
+            <span class="block font-display font-bold text-navy-900 text-base tracking-tight">Dias Lab</span>
+            <span class="block text-[11px] text-slate-500 font-medium">University of Florida • MCS</span>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+          <a href="#highlights" class="hover:text-navy-900 transition">Highlights</a>
+          <a href="#research" class="hover:text-navy-900 transition">Research</a>
+          <a href="#pi" class="hover:text-navy-900 transition">PI Profile</a>
+          <a href="#team" class="hover:text-navy-900 transition">Team</a>
+          <a href="#publications" class="hover:text-navy-900 transition">Publications</a>
+          <a href="#teaching" class="hover:text-navy-900 transition">Open AI Courses</a>
+          <a href="#gallery" class="hover:text-navy-900 transition">Lab Life</a>
+          <a href="#contact" class="px-3.5 py-1.5 rounded-lg bg-navy-900 text-white hover:bg-blue-700 transition">Contact</a>
+        </nav>
+
+        <button id="menuBtn" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="Toggle Menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile Nav -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-2 text-sm font-medium text-slate-700">
+      <a href="#highlights" class="block py-1.5 hover:text-blue-700">Highlights</a>
+      <a href="#research" class="block py-1.5 hover:text-blue-700">Research &amp; Facilities</a>
+      <a href="#pi" class="block py-1.5 hover:text-blue-700">PI Profile</a>
+      <a href="#team" class="block py-1.5 hover:text-blue-700">Team</a>
+      <a href="#publications" class="block py-1.5 hover:text-blue-700">Publications</a>
+      <a href="#teaching" class="block py-1.5 hover:text-blue-700">Open AI Courses</a>
+      <a href="#gallery" class="block py-1.5 hover:text-blue-700">Lab Life</a>
+      <a href="#contact" class="block py-1.5 text-navy-900 font-semibold">Contact</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="hero-pattern text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-8">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-blue-100 text-xs font-medium mb-6">
+            <span class="w-2 h-2 rounded-full bg-orange-400"></span>
+            Department of Microbiology &amp; Cell Science • University of Florida
+          </div>
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight leading-[1.1] mb-6">
+            Explainable AI for <span class="text-blue-300">Biological</span> &amp; <span class="text-orange-300">Biomedical</span> Discovery
+          </h1>
+          <p class="text-lg sm:text-xl text-slate-200 leading-relaxed max-w-2xl mb-8">
+            Led by <strong class="text-white">Raquel Dias, Ph.D.</strong>, the Dias Lab develops interpretable artificial intelligence and deep learning frameworks to decode protein structure–function relationships, model complex genetic diseases, integrate host–microbiome multi-omics, and accelerate synthetic biology.
+          </p>
+          <div class="flex flex-wrap gap-3.5">
+            <a href="#research" class="px-5 py-3 rounded-xl bg-white text-navy-900 font-semibold text-sm hover:bg-blue-50 transition shadow-sm">
+              Explore Research
+            </a>
+            <a href="#publications" class="px-5 py-3 rounded-xl bg-white/10 border border-white/20 text-white font-semibold text-sm hover:bg-white/20 transition">
+              View Publications (63)
+            </a>
+            <a href="#teaching" class="px-5 py-3 rounded-xl bg-orange-500/90 text-white font-semibold text-sm hover:bg-orange-500 transition shadow-sm">
+              Open AI Course Materials
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Metrics Card -->
+        <div class="lg:col-span-4">
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-6 space-y-5">
+            <div class="flex items-center gap-4 pb-4 border-b border-white/10">
+              <img src="images/raquel_dias_portrait.jpg" alt="Dr. Raquel Dias" class="w-16 h-16 rounded-full object-cover ring-2 ring-white/40" />
+              <div>
+                <p class="font-display font-bold text-white text-lg">Raquel Dias, Ph.D.</p>
+                <p class="text-xs text-blue-200">Assistant Professor • Principal Investigator</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div class="bg-white/5 rounded-xl p-3.5 border border-white/10">
+                <p class="font-display text-2xl font-extrabold text-white">63</p>
+                <p class="text-xs text-slate-300">Peer-Reviewed Papers</p>
+              </div>
+              <div class="bg-white/5 rounded-xl p-3.5 border border-white/10">
+                <p class="font-display text-2xl font-extrabold text-white">4,194+</p>
+                <p class="text-xs text-slate-300">Citations (h-index 26)</p>
+              </div>
+            </div>
+            <div class="space-y-2.5">
+              <a href="https://microcell.ifas.ufl.edu/about-us-/people/raquel-dias/" target="_blank" rel="noopener" class="w-full inline-flex items-center justify-between px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-sm font-semibold text-white transition">
+                <span>UF MCS Department Profile</span>
+                <span class="text-blue-200">&rarr;</span>
+              </a>
+              <a href="https://www.linkedin.com/in/raquel-dias-49812736/" target="_blank" rel="noopener" class="w-full inline-flex items-center justify-between px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-sm font-semibold text-white transition">
+                <span>LinkedIn Profile</span>
+                <span class="text-blue-200">&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Video Highlights (Jones Lab Style) -->
+  <section id="highlights" class="py-16 bg-white border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-accent-500 mb-2">Featured Recognition &amp; Media</p>
+          <h2 class="font-display text-3xl font-extrabold text-navy-900">In the Spotlight</h2>
+        </div>
+        <p class="text-slate-600 max-w-xl text-sm">
+          Translational AI innovation recognized by UF Innovate Tech Licensing and featured across University of Florida AI initiatives.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+        <!-- Main Feature: UF Innovate 2025 -->
+        <div class="lg:col-span-7 bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden flex flex-col card-lift">
+          <div class="aspect-video bg-slate-900">
+            <iframe class="w-full h-full" src="https://www.youtube.com/embed/Xkum95Z7gDs" title="Standing InnOvation 2025: Invention of the Year – Raquel Dias" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-800 text-xs font-semibold mb-3">2025 UF Innovate • Invention of the Year</span>
+              <h3 class="font-display text-xl font-bold text-navy-900 mb-2">Integrative Framework for Predicting JAK Mutations &amp; Drug Efficacy</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Awarded UF Innovate Tech Licensing's 2025 Invention of the Year (Disclosure INV-250249) for standout translational impact and commercialization potential in precision oncology and targeted therapy optimization.
+              </p>
+            </div>
+            <div class="mt-4 pt-4 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
+              <span>UF Innovate Tech Licensing</span>
+              <a href="https://www.youtube.com/watch?v=Xkum95Z7gDs" target="_blank" rel="noopener" class="font-semibold text-blue-700 hover:underline">Watch on YouTube &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Secondary Feature: AI Summit + Awards -->
+        <div class="lg:col-span-5 flex flex-col gap-6">
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden card-lift">
+            <div class="aspect-video bg-slate-900">
+              <iframe class="w-full h-full" src="https://www.youtube.com/embed/jCRcsSVwsY0" title="UF AI Summit 2022 – Raquel Dias" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <div class="p-5">
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 text-xs font-semibold mb-2">Invited Talk</span>
+              <h3 class="font-display text-lg font-bold text-navy-900 mb-1">UF AI Summit Featured Presentation</h3>
+              <p class="text-xs text-slate-600">Advancing translational bioinformatics, genomic diagnostics, and AI education across the life sciences.</p>
+            </div>
+          </div>
+
+          <div class="bg-navy-900 text-white rounded-2xl p-6 flex-1 flex flex-col justify-center">
+            <p class="text-xs font-bold uppercase tracking-widest text-orange-300 mb-2">Recent Honors</p>
+            <ul class="space-y-2.5 text-sm text-slate-200">
+              <li class="flex items-start gap-2.5">
+                <span class="text-orange-400 font-bold">&bull;</span>
+                <span><strong class="text-white">2025 Invention of the Year</strong> — UF Innovate Tech Licensing</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-blue-300 font-bold">&bull;</span>
+                <span><strong class="text-white">2025 Innovation in Teaching Award</strong> — UF CALS</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-blue-300 font-bold">&bull;</span>
+                <span><strong class="text-white">2025 Excellence in Teaching Award</strong> — UF CALS</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-blue-300 font-bold">&bull;</span>
+                <span><strong class="text-white">NIH NCATS KL2 Scholar</strong> — The Scripps Research Institute</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Research Focus & Infrastructure -->
+  <section id="research" class="py-16 lg:py-20 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <p class="text-xs font-bold uppercase tracking-widest text-blue-700 mb-2">Research Program</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-navy-900 mb-4">Core Research Pillars</h2>
+        <p class="text-slate-600 leading-relaxed">
+          We build explainable, domain-informed AI frameworks that connect molecular structure, multi-omics biology, and wet-lab validation to advance both precision medicine and precision agriculture.
+        </p>
+      </div>
+
+      <!-- 5 Research Pillar Cards -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-14">
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 card-lift">
+          <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center font-bold mb-4">01</div>
+          <h3 class="font-display text-lg font-bold text-navy-900 mb-2">Explainable AI for Protein Structure &amp; Function</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Decoding how protein sequence and 3D structure govern stability, protein–ligand binding affinity, and enzymatic function using interpretable feature engineering (e.g., <em>InteracTor</em>) and mutation-effect prediction.
+          </p>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 card-lift">
+          <div class="w-10 h-10 rounded-xl bg-orange-50 text-accent-500 flex items-center justify-center font-bold mb-4">02</div>
+          <h3 class="font-display text-lg font-bold text-navy-900 mb-2">Complex Genetic Diseases &amp; Biomarkers</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Modeling genetic and non-genetic drivers of autoimmune, neurodegenerative (including Alzheimer's disease), and sensory disorders to uncover novel causal variants, biomarkers, and actionable polygenic risk.
+          </p>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 card-lift">
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold mb-4">03</div>
+          <h3 class="font-display text-lg font-bold text-navy-900 mb-2">Host–Microbiome Multi-Omics Integration</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Developing multimodal machine learning pipelines that integrate microbial communities with host genomic, epigenetic, and metabolomic profiles for early disease prediction and prevention.
+          </p>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 card-lift">
+          <div class="w-10 h-10 rounded-xl bg-violet-50 text-violet-700 flex items-center justify-center font-bold mb-4">04</div>
+          <h3 class="font-display text-lg font-bold text-navy-900 mb-2">AI-Guided Synthetic Biology</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Empowering synthetic biologists with predictive models for constitutive promoter design, gain-of-function mutation screening, and engineering thermally resilient bacterial strains.
+          </p>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 card-lift">
+          <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center font-bold mb-4">05</div>
+          <h3 class="font-display text-lg font-bold text-navy-900 mb-2">Biological Data Quality &amp; Deep Imputation</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Designing deep architectures—including denoising autoencoders and split-transformers (<em>STICI</em>)—for reference-free genotype imputation, simulation, feature extraction, and signal-vs.-noise filtering.
+          </p>
+        </div>
+
+        <!-- Lab Infrastructure Highlight Card -->
+        <div class="bg-navy-900 text-white rounded-2xl p-6 flex flex-col justify-between card-lift">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/10 text-blue-200 text-xs font-semibold mb-3">Dry + Wet Lab Integration</span>
+            <h3 class="font-display text-lg font-bold mb-2">Dedicated Compute &amp; BSL-2 Facilities</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Our group operates a local <strong class="text-white">10-node NVIDIA DGX Spark cluster</strong> (Computer Lab, Rm. 1011) alongside a dedicated <strong class="text-white">BSL-2 wet lab</strong> (Rm. 1110, Microbiology Building 0981) for tight AI-to-bench validation cycles.
+            </p>
+          </div>
+          <a href="#facilities" class="mt-4 inline-flex items-center text-xs font-semibold text-orange-300 hover:text-orange-200">See lab cluster &amp; funded projects &darr;</a>
+        </div>
+      </div>
+
+      <!-- Infrastructure & Funded Grants Split -->
+      <div id="facilities" class="grid lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+          <img src="images/dgx_spark_cluster.jpg" alt="Dias Lab 10-node NVIDIA DGX Spark Cluster" class="w-full h-64 object-cover cursor-pointer gallery-img" data-caption="Dias Lab local 10-node NVIDIA DGX Spark compute cluster in Computer Lab Room 1011 (Microbiology Building 0981)." />
+          <div class="p-6">
+            <p class="text-xs font-bold uppercase tracking-wider text-blue-700 mb-1">Local AI Compute Infrastructure</p>
+            <h3 class="font-display text-xl font-bold text-navy-900 mb-2">10-Node NVIDIA DGX Spark Cluster</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Housed in Computer Lab Room 1011, our dedicated local DGX Spark cluster enables rapid prototyping, training, and benchmarking of large protein language models, multi-omics transformers, and explainable AI pipelines—complementing UF's HiPerGator supercomputer and our BSL-2 wet lab in Room 1110.
+            </p>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-medium">Computer Lab: Rm. 1011</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-medium">BSL-2 Wet Lab: Rm. 1110</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-medium">Bldg. 0981</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+          <div class="flex items-center justify-between mb-5">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-accent-500 mb-1">Research Support &amp; IP</p>
+              <h3 class="font-display text-xl font-bold text-navy-900">Active &amp; Recent Funded Projects</h3>
+            </div>
+          </div>
+
+          <div class="space-y-3.5 text-sm">
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <span class="font-semibold text-navy-900">PI • UF Research Opportunity Seed Fund</span>
+                <span class="text-xs font-medium px-2 py-0.5 rounded bg-blue-100 text-blue-800">2025 – 2027</span>
+              </div>
+              <p class="text-slate-600">AI-driven discovery of novel mutations implicated in Alzheimer's Disease pathogenesis.</p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <span class="font-semibold text-navy-900">PI • UF LIFT AI Seed Fund</span>
+                <span class="text-xs font-medium px-2 py-0.5 rounded bg-blue-100 text-blue-800">2025 – 2026</span>
+              </div>
+              <p class="text-slate-600">Bridging AI and Synthetic Biology for Engineering Thermally Resilient Bacteria.</p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <span class="font-semibold text-navy-900">Co-I • NIH NIAID R01 (R01AI172179)</span>
+                <span class="text-xs font-medium px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">2023 – 2028</span>
+              </div>
+              <p class="text-slate-600">Second Messenger Nucleotides of <em>Enterococcus faecalis</em> (PI: Lemos).</p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <span class="font-semibold text-navy-900">Co-I • DARPA DUF (HR0012530305)</span>
+                <span class="text-xs font-medium px-2 py-0.5 rounded bg-slate-200 text-slate-700">2024 – 2025</span>
+              </div>
+              <p class="text-slate-600">Integrating explainable AI, domain knowledge, and multiple evidence sources to improve annotations of proteins of unknown function (PI: de Crécy-Lagard).</p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <span class="font-semibold text-navy-900">Prior Major Support (PI &amp; Co-I)</span>
+                <span class="text-xs font-medium px-2 py-0.5 rounded bg-slate-200 text-slate-700">2019 – 2025</span>
+              </div>
+              <p class="text-slate-600">USDA (2022-33522-38271), NIH NHGRI R01 (R01HG010881), DOE INCITE Program (PI), UF LIFT AI Seed Funds (PI ×2), NIH NIDCD R21 (R21DC016704), and NIH NCATS KL2 Career Development Award.</p>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-slate-200">
+            <h4 class="font-display font-bold text-sm text-navy-900 mb-2">Patents &amp; Invention Disclosures</h4>
+            <ul class="space-y-1.5 text-xs text-slate-600">
+              <li>&bull; <strong>Integrative Framework for Predicting JAK Mutations and Their Impact on Drug Efficacy</strong> — INV-250249 (2025, Gainesville, FL)</li>
+              <li>&bull; <strong>A Neural Network Approach to Genetic Imputation, Feature Extraction, and Dimensionality Reduction</strong> — 2019-052 (2022, La Jolla, CA)</li>
+              <li>&bull; <strong>ProtLigSCORE: Protein–Ligand Affinity Assessment Software</strong> — Patent #094034 (2008, Porto Alegre, Brazil)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Principal Investigator Profile -->
+  <section id="pi" class="py-16 lg:py-20 bg-white border-y border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-4">
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 text-center">
+            <img src="images/raquel_dias_portrait.jpg" alt="Raquel Dias, Ph.D." class="w-48 h-48 mx-auto rounded-2xl object-cover shadow-md mb-5" />
+            <h2 class="font-display text-2xl font-extrabold text-navy-900">Raquel Dias, Ph.D.</h2>
+            <p class="text-sm font-medium text-accent-500 mb-4">Assistant Professor • Principal Investigator</p>
+            <p class="text-xs text-slate-600 mb-5">
+              Department of Microbiology and Cell Science<br/>
+              University of Florida, Gainesville, FL
+            </p>
+
+            <a href="Raquel_Dias_CV.pdf" target="_blank" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-navy-900 text-white text-sm font-semibold hover:bg-blue-700 transition mb-4">
+              Download Full CV (PDF)
+            </a>
+
+            <div class="grid grid-cols-2 gap-2 text-xs font-semibold">
+              <a href="https://scholar.google.com/citations?user=kt_hxOYAAAAJ&hl=en" target="_blank" rel="noopener" class="px-3 py-2 rounded-lg bg-white border border-slate-200 text-slate-700 hover:border-blue-500 hover:text-blue-700 transition">Google Scholar</a>
+              <a href="https://orcid.org/0009-0004-5220-3704" target="_blank" rel="noopener" class="px-3 py-2 rounded-lg bg-white border border-slate-200 text-slate-700 hover:border-emerald-600 hover:text-emerald-700 transition">ORCID</a>
+              <a href="https://www.ncbi.nlm.nih.gov/myncbi/raquel.dias.1/bibliography/public/" target="_blank" rel="noopener" class="px-3 py-2 rounded-lg bg-white border border-slate-200 text-slate-700 hover:border-blue-500 hover:text-blue-700 transition">NCBI Bibliography</a>
+              <a href="https://github.com/Dias-Lab" target="_blank" rel="noopener" class="px-3 py-2 rounded-lg bg-white border border-slate-200 text-slate-700 hover:border-slate-800 hover:text-slate-900 transition">GitHub</a>
+              <a href="https://www.linkedin.com/in/raquel-dias-49812736/" target="_blank" rel="noopener" class="col-span-2 px-3 py-2 rounded-lg bg-white border border-slate-200 text-slate-700 hover:border-blue-600 hover:text-blue-700 transition">LinkedIn Profile</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-8 space-y-8">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-blue-700 mb-2">Principal Investigator</p>
+            <h3 class="font-display text-3xl font-extrabold text-navy-900 mb-4">Biography &amp; Training</h3>
+            <p class="text-slate-600 leading-relaxed mb-4">
+              Dr. Raquel Dias is an Assistant Professor in the Department of Microbiology and Cell Science at the University of Florida. Trained across biology, computer science, and translational genomics, she leads an interdisciplinary research group developing explainable artificial intelligence methods to solve high-impact problems in structural biology, human genetics, microbiome science, and synthetic biology.
+            </p>
+            <p class="text-slate-600 leading-relaxed">
+              Prior to joining the UF faculty in 2022, Dr. Dias served as a Senior Staff Scientist and NIH NCATS KL2 Clinical Scholar at The Scripps Research Institute in La Jolla, CA, and completed postdoctoral training in computational biology at Northern Arizona University.
+            </p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-6">
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5">
+              <h4 class="font-display font-bold text-navy-900 mb-3">Education</h4>
+              <ul class="space-y-3 text-sm">
+                <li>
+                  <p class="font-semibold text-navy-900">Ph.D., Microbiology &amp; Cell Science</p>
+                  <p class="text-xs text-slate-500">University of Florida (2012–2016)</p>
+                  <p class="text-xs text-slate-600 mt-0.5">Molecular-functional evolution of proteins via computational, statistical, and biochemical approaches.</p>
+                </li>
+                <li>
+                  <p class="font-semibold text-navy-900">M.Sc., Computer Science</p>
+                  <p class="text-xs text-slate-500">Pontifical University of Rio Grande do Sul, Brazil (2010–2012)</p>
+                  <p class="text-xs text-slate-600 mt-0.5">Optimization of tools for metagenomic post-processing.</p>
+                </li>
+                <li>
+                  <p class="font-semibold text-navy-900">B.Sc., Biology</p>
+                  <p class="text-xs text-slate-500">Pontifical University of Rio Grande do Sul, Brazil (2004–2010)</p>
+                  <p class="text-xs text-slate-600 mt-0.5">Parallel statistical simulations for human evolution on multicore architectures.</p>
+                </li>
+              </ul>
+            </div>
+
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5">
+              <h4 class="font-display font-bold text-navy-900 mb-3">Academic Appointments</h4>
+              <ul class="space-y-3 text-sm">
+                <li>
+                  <p class="font-semibold text-navy-900">Assistant Professor</p>
+                  <p class="text-xs text-slate-500">University of Florida • 2022–Present</p>
+                </li>
+                <li>
+                  <p class="font-semibold text-navy-900">Clinical Scholar (NIH KL2)</p>
+                  <p class="text-xs text-slate-500">The Scripps Research Institute • 2020–2021</p>
+                </li>
+                <li>
+                  <p class="font-semibold text-navy-900">Senior Staff Scientist</p>
+                  <p class="text-xs text-slate-500">The Scripps Research Institute • 2018–2020</p>
+                </li>
+                <li>
+                  <p class="font-semibold text-navy-900">Postdoctoral Scholar</p>
+                  <p class="text-xs text-slate-500">Northern Arizona University • 2016–2018</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Section -->
+  <section id="team" class="py-16 lg:py-20 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <p class="text-xs font-bold uppercase tracking-widest text-blue-700 mb-2">People</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-navy-900 mb-3">Dias Lab Team</h2>
+        <p class="text-slate-600">
+          An interdisciplinary group of postdoctoral fellows, research scientists, doctoral candidates, and undergraduate researchers working across AI, bioinformatics, and microbiology.
+        </p>
+      </div>
+
+      <!-- Postdocs & Research Staff -->
+      <h3 class="font-display text-lg font-bold text-navy-900 mb-4">Postdoctoral Scholars &amp; Research Staff</h3>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 card-lift">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[11px] font-semibold mb-3">Postdoctoral Scholar</span>
+          <h4 class="font-display font-bold text-navy-900 text-base">Shaun Jiang, Ph.D.</h4>
+          <p class="text-xs text-slate-500 mb-2">Zhenxiong Jiang</p>
+          <p class="text-xs text-slate-600">AI modeling and computational biology research.</p>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 card-lift">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[11px] font-semibold mb-3">Postdoctoral Scholar</span>
+          <h4 class="font-display font-bold text-navy-900 text-base">Jose Ferreira da Silva, Ph.D.</h4>
+          <p class="text-xs text-slate-500 mb-2">Structural Bioinformatics &amp; XAI</p>
+          <p class="text-xs text-slate-600">Lead author of <em>InteracTor</em> (PLOS Comp. Biol. 2025) &amp; protein structure–function AI.</p>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 card-lift">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-semibold mb-3">Research Staff</span>
+          <h4 class="font-display font-bold text-navy-900 text-base">Melinda Donahey</h4>
+          <p class="text-xs text-slate-500 mb-2">Biological Scientist II</p>
+          <a href="mailto:mchue@ufl.edu" class="text-xs text-blue-700 hover:underline">mchue@ufl.edu</a>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 card-lift">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-semibold mb-3">Research Staff • Ph.D. Alumna</span>
+          <h4 class="font-display font-bold text-navy-900 text-base">Layla Schuster, Ph.D.</h4>
+          <p class="text-xs text-slate-500 mb-2">Data Management Analyst II</p>
+          <a href="mailto:layla.schuster@medicine.ufl.edu" class="text-xs text-blue-700 hover:underline break-all">layla.schuster@medicine.ufl.edu</a>
+        </div>
+      </div>
+
+      <!-- Graduate Students -->
+      <h3 class="font-display text-lg font-bold text-navy-900 mb-4">Ph.D. Candidates &amp; Distance Ph.D. Students</h3>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 card-lift">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-orange-50 text-accent-600 text-[11px] font-semibold mb-3">Ph.D. Candidate</span>
+          <h4 class="font-display font-bold text-navy-900 text-base">Brandon Pate</h4>
+          <p class="text-xs text-slate-500 mb-2">Microbiology &amp; Cell Science (Bldg. 0981)</p>
+          <a href="mailto:bpate1@ufl.edu" class="text-xs text-blue-700 hover:underline">bpate1@ufl.edu</a>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 card-lift">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-violet-50 text-violet-700 text-[11px] font-semibold mb-3">Distance Ph.D. Student</span>
+          <h4 class="font-display font-bold text-navy-900 text-base">Nick Sexson</h4>
+          <p class="text-xs text-slate-500 mb-2">Computational Biology &amp; Protein Annotation</p>
+          <a href="mailto:nicks@ufl.edu" class="text-xs text-blue-700 hover:underline">nicks@ufl.edu</a>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 card-lift">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-violet-50 text-violet-700 text-[11px] font-semibold mb-3">Distance Ph.D. Student</span>
+          <h4 class="font-display font-bold text-navy-900 text-base">Christian Kocsis</h4>
+          <p class="text-xs text-slate-500 mb-2">Microbiology &amp; Cell Science</p>
+          <a href="mailto:skocsis@ufl.edu" class="text-xs text-blue-700 hover:underline">skocsis@ufl.edu</a>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 card-lift">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-violet-50 text-violet-700 text-[11px] font-semibold mb-3">Distance Ph.D. Student</span>
+          <h4 class="font-display font-bold text-navy-900 text-base">Michelle Prophete</h4>
+          <p class="text-xs text-slate-500 mb-2">Microbiology &amp; Cell Science</p>
+          <a href="mailto:michelledestiny@ufl.edu" class="text-xs text-blue-700 hover:underline break-all">michelledestiny@ufl.edu</a>
+        </div>
+      </div>
+
+      <!-- Undergraduates & Alumni -->
+      <div class="grid lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-6">
+          <h3 class="font-display text-lg font-bold text-navy-900 mb-3">Undergraduate Researchers</h3>
+          <div class="flex flex-wrap gap-2.5">
+            <span class="px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-800 text-sm font-medium">Ayana Price</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-800 text-sm font-medium">Melissa Erdem</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-800 text-sm font-medium">Abhit Kasala</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-800 text-sm font-medium">Ryan Kibler</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-800 text-sm font-medium">Joshua Chen</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-800 text-sm font-medium">Victor de Paula</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-6">
+          <h3 class="font-display text-lg font-bold text-navy-900 mb-3">Ph.D. Alumni</h3>
+          <ul class="space-y-2 text-sm text-slate-700">
+            <li class="flex items-center justify-between">
+              <span class="font-semibold text-navy-900">Jose Cediel-Becerra, Ph.D.</span>
+              <span class="text-xs text-slate-500">Ph.D. Graduate</span>
+            </li>
+            <li class="flex items-center justify-between">
+              <span class="font-semibold text-navy-900">Layla Schuster, Ph.D.</span>
+              <span class="text-xs text-slate-500">Data Management Analyst II, UF</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Publications Section -->
+  <section id="publications" class="py-16 lg:py-20 bg-white border-y border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-blue-700 mb-2">Bibliography</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-navy-900">Publications</h2>
+        </div>
+        <div class="flex flex-wrap gap-3 text-sm font-semibold">
+          <a href="https://scholar.google.com/citations?user=kt_hxOYAAAAJ&hl=en" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-slate-100 text-navy-900 hover:bg-blue-50 hover:text-blue-700 transition">Google Scholar &rarr;</a>
+          <a href="https://www.ncbi.nlm.nih.gov/myncbi/raquel.dias.1/bibliography/public/" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-navy-900 text-white hover:bg-blue-700 transition">NCBI My Bibliography &rarr;</a>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="flex flex-col sm:flex-row gap-3 mb-6">
+        <input id="pubSearch" type="text" placeholder="Search by title, author, journal, or year (e.g., InteracTor, Nature, diabetes)..." class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" />
+        <div class="flex flex-wrap gap-2" id="pubFilters">
+          <button data-filter="featured" class="pub-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-navy-900 text-white">Selected Key Papers</button>
+          <button data-filter="all" class="pub-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">All (63)</button>
+          <button data-filter="2025-2026" class="pub-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">2025–2026</button>
+          <button data-filter="2022-2024" class="pub-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">2022–2024</button>
+          <button data-filter="earlier" class="pub-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">2008–2021</button>
+        </div>
+      </div>
+
+      <p id="pubCount" class="text-xs text-slate-500 mb-4"></p>
+      <div id="pubList" class="space-y-3"></div>
+    </div>
+  </section>
+
+  <!-- Teaching & Open AI Resources -->
+  <section id="teaching" class="py-16 lg:py-20 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <p class="text-xs font-bold uppercase tracking-widest text-accent-500 mb-2">Education &amp; Open Science</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-navy-900 mb-3">Teaching &amp; Open AI Course Materials</h2>
+        <p class="text-slate-600 leading-relaxed">
+          Recognized with both the 2025 UF CALS Innovation in Teaching Award and Excellence in Teaching Award, our open-access AI and machine learning curriculum equips biologists with practical Python and deep learning skills.
+        </p>
+      </div>
+
+      <!-- Course Schedule Grid -->
+      <div class="grid md:grid-cols-3 gap-6 mb-12">
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 card-lift">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold mb-3">Spring • 3 Credits Each</span>
+          <h3 class="font-display text-lg font-bold text-navy-900 mb-1">Python Programming for Biologists</h3>
+          <p class="text-xs font-semibold text-blue-700 mb-3">BSC2891 (Undergrad) &amp; MCB6937 (Grad)</p>
+          <p class="text-sm text-slate-600">Hands-on computational foundations in Python tailored for biological data analysis, automation, and reproducible workflows.</p>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 card-lift">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-orange-50 text-accent-600 text-xs font-semibold mb-3">Summer • 3 Credits</span>
+          <h3 class="font-display text-lg font-bold text-navy-900 mb-1">Machine Learning for Biologists</h3>
+          <p class="text-xs font-semibold text-blue-700 mb-3">MCB6937 (Graduate)</p>
+          <p class="text-sm text-slate-600">Applied statistical learning, model evaluation, feature engineering, and biological prediction pipelines.</p>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 card-lift">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold mb-3">Fall • 3 Credits Each</span>
+          <h3 class="font-display text-lg font-bold text-navy-900 mb-1">AI in Agricultural &amp; Life Sciences</h3>
+          <p class="text-xs font-semibold text-blue-700 mb-3">ALS3200C (Undergrad) &amp; BSC6895C (Grad)</p>
+          <p class="text-sm text-slate-600">Deep learning architectures—from neurons and CNNs to LSTMs and Transformers—applied to genomics, imaging, and microbiomes.</p>
+        </div>
+      </div>
+
+      <!-- Open Interactive Modules + Open YouTube Lectures -->
+      <div class="grid lg:grid-cols-12 gap-8">
+        <!-- Existing Interactive HTML Course Modules -->
+        <div class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-6">
+          <h3 class="font-display text-xl font-bold text-navy-900 mb-2">Interactive Web Modules (ALS3200C)</h3>
+          <p class="text-xs text-slate-500 mb-5">Open-access lessons hosted directly on this site—no login required.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-medium">
+            <a href="als3200c_organization.html" class="px-3 py-2 rounded-lg bg-slate-50 hover:bg-blue-50 hover:text-blue-700 border border-slate-200/80 transition">Course Organization</a>
+            <a href="what_is_ai.html" class="px-3 py-2 rounded-lg bg-slate-50 hover:bg-blue-50 hover:text-blue-700 border border-slate-200/80 transition">What is AI?</a>
+            <a href="jupyter_colab_intro.html" class="px-3 py-2 rounded-lg bg-slate-50 hover:bg-blue-50 hover:text-blue-700 border border-slate-200/80 transition">Colab Notebooks Intro</a>
+            <a href="linear_neuron.html" class="px-3 py-2 rounded-lg bg-slate-50 hover:bg-blue-50 hover:text-blue-700 border border-slate-200/80 transition">What is a Neuron?</a>
+            <a href="classification.html" class="px-3 py-2 rounded-lg bg-slate-50 hover:bg-blue-50 hover:text-blue-700 border border-slate-200/80 transition">Classification</a>
+            <a href="classification_activation_loss.html" class="px-3 py-2 rounded-lg bg-slate-50 hover:bg-blue-50 hover:text-blue-700 border border-slate-200/80 transition">Activation &amp; Loss</a>
+            <a href="what_is_overfitting.html" class="px-3 py-2 rounded-lg bg-slate-50 hover:bg-blue-50 hover:text-blue-700 border border-slate-200/80 transition">What is Overfitting?</a>
+            <a href="fixing_overfitting.html" class="px-3 py-2 rounded-lg bg-slate-50 hover:bg-blue-50 hover:text-blue-700 border border-slate-200/80 transition">Fixing Overfitting</a>
+            <a href="convolutions_intro.html" class="px-3 py-2 rounded-lg bg-slate-50 hover:bg-blue-50 hover:text-blue-700 border border-slate-200/80 transition">Convolution Neurons</a>
+            <a href="convolutions_features.html" class="px-3 py-2 rounded-lg bg-slate-50 hover:bg-blue-50 hover:text-blue-700 border border-slate-200/80 transition">Convolution Filters</a>
+            <a href="image_applications.html" class="px-3 py-2 rounded-lg bg-slate-50 hover:bg-blue-50 hover:text-blue-700 border border-slate-200/80 transition">Image Classification</a>
+            <a href="sequences.html" class="px-3 py-2 rounded-lg bg-slate-50 hover:bg-blue-50 hover:text-blue-700 border border-slate-200/80 transition">Sequence Data</a>
+            <a href="lstm.html" class="px-3 py-2 rounded-lg bg-slate-50 hover:bg-blue-50 hover:text-blue-700 border border-slate-200/80 transition">LSTMs</a>
+            <a href="transformers.html" class="px-3 py-2 rounded-lg bg-slate-50 hover:bg-blue-50 hover:text-blue-700 border border-slate-200/80 transition">Transformers</a>
+            <a href="multiheadattention.html" class="px-3 py-2 rounded-lg bg-slate-50 hover:bg-blue-50 hover:text-blue-700 border border-slate-200/80 transition">Multi-Head Attention</a>
+            <a href="genotype_phenotype.html" class="px-3 py-2 rounded-lg bg-slate-50 hover:bg-blue-50 hover:text-blue-700 border border-slate-200/80 transition">Phenotype Prediction</a>
+            <a href="microbiome.html" class="sm:col-span-2 px-3 py-2 rounded-lg bg-slate-50 hover:bg-blue-50 hover:text-blue-700 border border-slate-200/80 transition">AI for Microbial Communities</a>
+          </div>
+        </div>
+
+        <!-- Open YouTube Video Lectures -->
+        <div class="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <div>
+              <h3 class="font-display text-xl font-bold text-navy-900">Open YouTube Lecture Series</h3>
+              <p class="text-xs text-slate-500">Full recorded lectures freely accessible to students and researchers.</p>
+            </div>
+            <div class="flex gap-2">
+              <button id="tabAI" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-navy-900 text-white">AI in Ag &amp; Life Sciences</button>
+              <button id="tabML" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">ML for Biologists</button>
+            </div>
+          </div>
+
+          <div id="listAI" class="grid sm:grid-cols-2 gap-2.5 text-xs">
+            <a href="https://youtu.be/Vz5uA_FAiyY" target="_blank" rel="noopener" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-red-50 border border-slate-200/80 transition"><span class="font-semibold text-slate-800">Module 0 • Course Intro</span><span class="text-red-600 font-bold">Watch &rarr;</span></a>
+            <a href="https://youtu.be/pW68UrXJ9sk" target="_blank" rel="noopener" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-red-50 border border-slate-200/80 transition"><span class="font-semibold text-slate-800">Module 1 • Lecture 1</span><span class="text-red-600 font-bold">Watch &rarr;</span></a>
+            <a href="https://youtu.be/2vhtg1F4PzU" target="_blank" rel="noopener" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-red-50 border border-slate-200/80 transition"><span class="font-semibold text-slate-800">Module 2 • Lecture 2</span><span class="text-red-600 font-bold">Watch &rarr;</span></a>
+            <a href="https://youtu.be/2LBPs0cSSt8" target="_blank" rel="noopener" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-red-50 border border-slate-200/80 transition"><span class="font-semibold text-slate-800">Module 3 • Lecture 3</span><span class="text-red-600 font-bold">Watch &rarr;</span></a>
+            <a href="https://youtu.be/e433z4lKyWU" target="_blank" rel="noopener" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-red-50 border border-slate-200/80 transition"><span class="font-semibold text-slate-800">Module 4 • Lecture 4</span><span class="text-red-600 font-bold">Watch &rarr;</span></a>
+            <a href="https://youtu.be/kJnrAdaxiqI" target="_blank" rel="noopener" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-red-50 border border-slate-200/80 transition"><span class="font-semibold text-slate-800">Module 5 • Lecture 5</span><span class="text-red-600 font-bold">Watch &rarr;</span></a>
+            <a href="https://youtu.be/7DycMJNHZO8" target="_blank" rel="noopener" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-red-50 border border-slate-200/80 transition"><span class="font-semibold text-slate-800">Module 6 • Lecture 6</span><span class="text-red-600 font-bold">Watch &rarr;</span></a>
+            <a href="https://youtu.be/MGDz1v1vTzg" target="_blank" rel="noopener" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-red-50 border border-slate-200/80 transition"><span class="font-semibold text-slate-800">Module 7 • Lecture 7</span><span class="text-red-600 font-bold">Watch &rarr;</span></a>
+            <a href="https://youtu.be/_ytPzKh3A8E" target="_blank" rel="noopener" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-red-50 border border-slate-200/80 transition"><span class="font-semibold text-slate-800">Module 8 • Lecture 8</span><span class="text-red-600 font-bold">Watch &rarr;</span></a>
+            <a href="https://youtu.be/ogesATk-Jpw" target="_blank" rel="noopener" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-red-50 border border-slate-200/80 transition"><span class="font-semibold text-slate-800">Module 9 • Lecture 9</span><span class="text-red-600 font-bold">Watch &rarr;</span></a>
+            <a href="https://youtu.be/K4_G7LUNt3E" target="_blank" rel="noopener" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-red-50 border border-slate-200/80 transition"><span class="font-semibold text-slate-800">Module 10 • Lecture 10</span><span class="text-red-600 font-bold">Watch &rarr;</span></a>
+            <a href="https://youtu.be/k-D8i7uSPFU" target="_blank" rel="noopener" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-red-50 border border-slate-200/80 transition"><span class="font-semibold text-slate-800">Module 11 • Lecture 11</span><span class="text-red-600 font-bold">Watch &rarr;</span></a>
+          </div>
+
+          <div id="listML" class="hidden grid sm:grid-cols-2 gap-2.5 text-xs">
+            <a href="https://youtu.be/lCjNO3zjnMo" target="_blank" rel="noopener" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-red-50 border border-slate-200/80 transition"><span class="font-semibold text-slate-800">Unit 1.1 • ML Foundations</span><span class="text-red-600 font-bold">Watch &rarr;</span></a>
+            <a href="https://youtu.be/ZzMMokd-Efw" target="_blank" rel="noopener" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-red-50 border border-slate-200/80 transition"><span class="font-semibold text-slate-800">Unit 1.2 • ML Foundations</span><span class="text-red-600 font-bold">Watch &rarr;</span></a>
+            <a href="https://youtu.be/uUl3xnaPAkQ" target="_blank" rel="noopener" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-red-50 border border-slate-200/80 transition"><span class="font-semibold text-slate-800">Unit 1.3 • ML Foundations</span><span class="text-red-600 font-bold">Watch &rarr;</span></a>
+            <a href="https://youtu.be/bIKfMVvzoW8" target="_blank" rel="noopener" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-red-50 border border-slate-200/80 transition"><span class="font-semibold text-slate-800">Unit 3.1 • Applied ML</span><span class="text-red-600 font-bold">Watch &rarr;</span></a>
+            <a href="https://youtu.be/t7p9xfH4Uds" target="_blank" rel="noopener" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-red-50 border border-slate-200/80 transition"><span class="font-semibold text-slate-800">Unit 3.2 • Applied ML</span><span class="text-red-600 font-bold">Watch &rarr;</span></a>
+            <a href="https://youtu.be/bukyC3Y9xZ0" target="_blank" rel="noopener" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-red-50 border border-slate-200/80 transition"><span class="font-semibold text-slate-800">Unit 3.3 • Applied ML</span><span class="text-red-600 font-bold">Watch &rarr;</span></a>
+            <a href="https://youtu.be/QpzxkxpXRyE" target="_blank" rel="noopener" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-red-50 border border-slate-200/80 transition"><span class="font-semibold text-slate-800">Unit 3.4 • Applied ML</span><span class="text-red-600 font-bold">Watch &rarr;</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lab Life Photo Gallery -->
+  <section id="gallery" class="py-16 lg:py-20 bg-white border-t border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-10">
+        <p class="text-xs font-bold uppercase tracking-widest text-blue-700 mb-2">Community &amp; Milestones</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-navy-900 mb-3">Lab Life</h2>
+        <p class="text-slate-600 text-sm">Celebrating Ph.D. milestones, lab gatherings in Gainesville, and our in-house AI hardware.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <figure class="group bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden card-lift">
+          <img src="images/jose_graduation.jpg" alt="Ph.D. Hooding of Dr. Jose Cediel-Becerra" class="w-full h-52 object-cover cursor-pointer gallery-img group-hover:scale-105 transition duration-300" data-caption="Ph.D. hooding ceremony celebrating Dias Lab alumnus Dr. Jose Cediel-Becerra." />
+          <figcaption class="p-4 text-xs text-slate-600"><strong class="text-navy-900 block mb-0.5">Ph.D. Graduation</strong>Hooding ceremony for Dr. Jose Cediel-Becerra.</figcaption>
+        </figure>
+
+        <figure class="group bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden card-lift">
+          <img src="images/lab_group_flags.jpg" alt="Dias Lab Group Outing" class="w-full h-52 object-cover cursor-pointer gallery-img group-hover:scale-105 transition duration-300" data-caption="Dias Lab members celebrating together in Gainesville." />
+          <figcaption class="p-4 text-xs text-slate-600"><strong class="text-navy-900 block mb-0.5">Lab Celebration</strong>Team outing celebrating our international lab community.</figcaption>
+        </figure>
+
+        <figure class="group bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden card-lift">
+          <img src="images/lab_lunch.jpg" alt="Dias Lab Lunch" class="w-full h-52 object-cover cursor-pointer gallery-img group-hover:scale-105 transition duration-300" data-caption="Dias Lab group lunch in Gainesville, FL." />
+          <figcaption class="p-4 text-xs text-slate-600"><strong class="text-navy-900 block mb-0.5">Lab Lunch</strong>Catching up over lunch in Gainesville.</figcaption>
+        </figure>
+
+        <figure class="group bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden card-lift">
+          <img src="images/dgx_spark_cluster.jpg" alt="10-node NVIDIA DGX Spark Cluster" class="w-full h-52 object-cover cursor-pointer gallery-img group-hover:scale-105 transition duration-300" data-caption="Our local 10-node NVIDIA DGX Spark cluster in Computer Lab Room 1011." />
+          <figcaption class="p-4 text-xs text-slate-600"><strong class="text-navy-900 block mb-0.5">Local AI Cluster</strong>10-node NVIDIA DGX Spark cluster in Rm. 1011.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Footer -->
+  <footer id="contact" class="bg-navy-950 text-slate-300 py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        <div class="md:col-span-5">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-9 h-9 rounded-lg bg-blue-700 text-white font-display font-bold text-sm flex items-center justify-center">DL</div>
+            <div>
+              <span class="block font-display font-bold text-white text-lg leading-tight">Dias Lab</span>
+              <span class="block text-xs text-slate-400">University of Florida • Microbiology &amp; Cell Science</span>
+            </div>
+          </div>
+          <p class="text-sm text-slate-400 leading-relaxed mb-4">
+            Advancing explainable AI, structural bioinformatics, multi-omics modeling, and synthetic biology at the University of Florida.
+          </p>
+          <p class="text-xs text-slate-400 bg-white/5 border border-white/10 rounded-xl p-3.5">
+            <strong class="text-white">Positions Update:</strong> The Dias Lab is not currently recruiting new positions. For research collaborations, speaking inquiries, or course questions, please reach out by email.
+          </p>
+        </div>
+
+        <div class="md:col-span-4 space-y-2.5 text-sm">
+          <h3 class="font-display font-bold text-white text-base mb-3">Contact &amp; Location</h3>
+          <p><strong class="text-white">Email:</strong> <a href="mailto:raquel.dias@ufl.edu" class="text-blue-300 hover:underline">raquel.dias@ufl.edu</a></p>
+          <p><strong class="text-white">Phone:</strong> (352) 392-5925</p>
+          <p><strong class="text-white">PI Office:</strong> Room 1250, Microbiology Bldg. 0981</p>
+          <p><strong class="text-white">Computer Lab:</strong> Room 1011 (10-Node DGX Spark Cluster)</p>
+          <p><strong class="text-white">BSL-2 Wet Lab:</strong> Room 1110, Microbiology Bldg. 0981</p>
+        </div>
+
+        <div class="md:col-span-3 space-y-2 text-sm">
+          <h3 class="font-display font-bold text-white text-base mb-3">Quick Links</h3>
+          <ul class="space-y-2">
+            <li><a href="https://scholar.google.com/citations?user=kt_hxOYAAAAJ&hl=en" target="_blank" rel="noopener" class="hover:text-white transition">Google Scholar</a></li>
+            <li><a href="https://orcid.org/0009-0004-5220-3704" target="_blank" rel="noopener" class="hover:text-white transition">ORCID</a></li>
+            <li><a href="https://www.ncbi.nlm.nih.gov/myncbi/raquel.dias.1/bibliography/public/" target="_blank" rel="noopener" class="hover:text-white transition">NCBI My Bibliography</a></li>
+            <li><a href="https://github.com/Dias-Lab" target="_blank" rel="noopener" class="hover:text-white transition">Dias Lab GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/raquel-dias-49812736/" target="_blank" rel="noopener" class="hover:text-white transition">LinkedIn</a></li>
+            <li><a href="https://microcell.ifas.ufl.edu/about-us-/people/raquel-dias/" target="_blank" rel="noopener" class="hover:text-white transition">UF Department Profile</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+        <p>&copy; <span id="yr"></span> Dias Lab, Department of Microbiology and Cell Science, University of Florida.</p>
+        <p>Gainesville, Florida</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="max-w-4xl w-full bg-navy-950 rounded-2xl overflow-hidden border border-white/15">
+      <div class="relative">
+        <img id="lbImg" src="" alt="" class="w-full max-h-[75vh] object-contain bg-black" />
+        <button id="lbClose" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/70 text-white hover:bg-black flex items-center justify-center text-lg font-bold">&times;</button>
+      </div>
+      <p id="lbCap" class="p-4 text-sm text-slate-200 text-center"></p>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    // Mobile Menu
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+    // Course Video Tabs
+    const tabAI = document.getElementById('tabAI');
+    const tabML = document.getElementById('tabML');
+    const listAI = document.getElementById('listAI');
+    const listML = document.getElementById('listML');
+    tabAI.addEventListener('click', () => {
+      listAI.classList.remove('hidden');
+      listML.classList.add('hidden');
+      tabAI.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-navy-900 text-white';
+      tabML.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200';
+    });
+    tabML.addEventListener('click', () => {
+      listML.classList.remove('hidden');
+      listAI.classList.add('hidden');
+      tabML.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-navy-900 text-white';
+      tabAI.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200';
+    });
+
+    // Lightbox
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbCap = document.getElementById('lbCap');
+    document.querySelectorAll('.gallery-img').forEach(img => {
+      img.addEventListener('click', () => {
+        lbImg.src = img.src;
+        lbImg.alt = img.alt;
+        lbCap.textContent = img.dataset.caption || img.alt;
+        lightbox.classList.remove('hidden');
+      });
+    });
+    document.getElementById('lbClose').addEventListener('click', () => lightbox.classList.add('hidden'));
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.add('hidden'); });
+
+    // Publications Filter & Search
+    const publications = [{"year": 2026, "featured": true, "authors": "Ahrens AP, Dias R, Hyötyläinen T, Orešič M, Triplett EW, Ludvigsson J", "title": "The inflammatory path toward type 1 diabetes begins during pregnancy.", "journal": "Nature Communications", "details": "2026 Jan 7;17(1):979."}, {"year": 2026, "featured": false, "authors": "Wang X, Choi D, Adams D, Ahn J, Balmant K, Dias R, Messina CD, Muñoz-Carpena R, Whitaker VM, Yu H, Yu Z", "title": "Artificial intelligence-powered plant phenomics: Progress, challenges, and opportunities.", "journal": "The Plant Phenome Journal", "details": "2026 Dec;9(1):e70060."}, {"year": 2026, "featured": false, "authors": "Lopes Simão TL, Felix Ribeiro KA, Dias R, Augustin AH, Rodrigues LF, Miller DJ, Viana AR, Triplett EW, Ketzer JM, Giongo A, Eizirik E", "title": "Structure and Spatial Heterogeneity of Chemosynthesis-Based Deep-Sea Archaeal and Bacterial Communities in Western South Atlantic.", "journal": "Ecology and Evolution", "details": "2026 Feb;16(2):e72973."}, {"year": 2025, "featured": true, "authors": "Silva JC, Schuster L, Sexson N, Erdem M, Hulke R, Kirst M, Resende MF, Dias R", "title": "InteracTor: Feature engineering and explainable AI for profiling protein structure-interaction-function relationships.", "journal": "PLOS Computational Biology", "details": "2025 Oct 13;21(10):e1013038."}, {"year": 2025, "featured": true, "authors": "de Crécy-Lagard V, Dias R, Sexson N, Friedberg I, Yuan Y, Swairjo MA", "title": "Limitations of current machine learning models in predicting enzymatic functions for uncharacterized proteins.", "journal": "G3: Genes|Genomes|Genetics", "details": "2025 Oct 1;15(10)."}, {"year": 2025, "featured": true, "authors": "Mowlaei ME, Li C, Jamialahmadi O, Dias R, Chen J, Jamialahmadi B, et al.", "title": "STICI: Split-Transformer with integrated convolutions for genotype imputation.", "journal": "Nature Communications", "details": "2025;16(1):1218."}, {"year": 2025, "featured": false, "authors": "Bhatt IS, Tucker D, Britton M, Hoffa A, Pate BJ, Dias R, Garay JA", "title": "A Phenome-Wide Comorbidity Atlas of Age-Related Hearing Loss, Speech-in-Noise Deficits, and Tinnitus: Distinguishing Causal Signals from Correlation.", "journal": "Journal of the Association for Research in Otolaryngology", "details": "2025 Sep 29:1-23."}, {"year": 2025, "featured": false, "authors": "Silva JCF, Machado KL de G, Silva AF de S, Dias R, Bodnar VR, Vieira WO, et al.", "title": "Challenges and Opportunities for New Frontiers and Technologies to Guarantee Food Production.", "journal": "Sustainability", "details": "2025;17(9):3792."}, {"year": 2025, "featured": false, "authors": "Silva JCF, Schuster L, Sexson N, Erdem M, Hulk R, Kirst M, et al.", "title": "InteracTor: Feature Engineering and Explainable AI for Profiling Protein Structure-Interaction-Function Relationships (Preprint).", "journal": "bioRxiv", "details": "2025;2025-04."}, {"year": 2024, "featured": false, "authors": "Minicozzi MR, Finden A, Dias R, Phillips Q, Abelson C, Gibb AC", "title": "Big Fish Cannot Jump? Allometry of Terrestrial Jumping in Cyprinodontiform Fishes.", "journal": "Integrative and Comparative Biology", "details": "2024;icae155."}, {"year": 2024, "featured": false, "authors": "do Carmo KB, Dias R, de Quadros PD, Berber GCM, Bourscheidt MLB, de Farias Neto AL, et al.", "title": "Assessment of soil bacterial communities in integrated crop production systems within the Amazon Biome, Brazil: a comparative study.", "journal": "Brazilian Journal of Microbiology", "details": "2024;55(3):2815-25."}, {"year": 2024, "featured": false, "authors": "de Crécy-Lagard V, Dias R, Friedberg I, Yuan Y, Swairjo MA", "title": "Limitations of Current Machine-Learning Models in Predicting Enzymatic Functions for Uncharacterized Proteins (Preprint).", "journal": "bioRxiv", "details": "2024;2024-07."}, {"year": 2024, "featured": false, "authors": "Bhatt IS, Raygoza Garay JA, Bhagavan SG, Ingalls V, Dias R, Torkamani A", "title": "Polygenic Risk Score-Based Association Analysis Identifies Genetic Comorbidities Associated with Age-Related Hearing Difficulty in Two Independent Samples.", "journal": "Journal of the Association for Research in Otolaryngology", "details": "2024;25(4):387-406."}, {"year": 2024, "featured": false, "authors": "Bhatt IS, Garay JAR, Torkamani A, Dias R", "title": "DNA Methylation Patterns Associated with Tinnitus in Young Adults—A Pilot Study.", "journal": "Journal of the Association for Research in Otolaryngology", "details": "2024;25(5):507-23."}, {"year": 2024, "featured": false, "authors": "Bhatt IS, Garay JAR, Bhagavan SG, Ingalls V, Dias R, Torkamani A", "title": "A genome-wide association study reveals a polygenic architecture of speech-in-noise deficits in individuals with self-reported normal hearing.", "journal": "Scientific Reports", "details": "2024;14(1):13089."}, {"year": 2023, "featured": false, "authors": "Shah S, Slaney E, VerHage E, Chen J, Dias R, Abdelmalik B, et al.", "title": "Application of artificial intelligence in the early detection of retinopathy of prematurity: review of the literature.", "journal": "Neonatology", "details": "2023;120(5):558-65."}, {"year": 2023, "featured": false, "authors": "Schuster L, Mejia C, Rodriguez LT, Kairalla E, Reisch CR, Chevrette MG, et al.", "title": "Characterizing constitutive promoters across the Proteobacteria.", "journal": "bioRxiv", "details": "2023;2023-11."}, {"year": 2023, "featured": false, "authors": "Ferrão LFV, Dhakal R, Dias R, Tieman D, Whitaker V, Gore MA, et al.", "title": "Machine learning applications to improve flavor and nutritional content of horticultural crops through breeding and genetics.", "journal": "Current Opinion in Biotechnology", "details": "2023;83:102968."}, {"year": 2023, "featured": false, "authors": "Bhatt IS, Washnik NJ, Kingsbury S, Deshpande AK, Kingsbury H, Bhagavan SG, et al.", "title": "Identifying Health-Related Conditions Associated with Tinnitus in Young Adults.", "journal": "Audiology Research", "details": "2023;13(4):546-62."}, {"year": 2023, "featured": false, "authors": "Bhatt IS, Ramadugu SK, Goodman S, Bhagavan SG, Ingalls V, Dias R, et al.", "title": "Polygenic risk score-based association analysis of speech-in-noise and hearing threshold measures in healthy young adults with self-reported normal hearing.", "journal": "Journal of the Association for Research in Otolaryngology", "details": "2023;24(5):513-25."}, {"year": 2022, "featured": true, "authors": "Dias R, Evans D, Chen SF, Chen KY, Loguercio S, Chan L, et al.", "title": "Rapid, reference-free human genotype imputation with denoising autoencoders.", "journal": "eLife", "details": "2022;11:e75600."}, {"year": 2022, "featured": false, "authors": "Sadaei HJ, Cordova-Palomera A, Lee J, Padmanabhan J, Chen SF, Wineinger NE, et al.", "title": "Genetically-informed prediction of short-term Parkinson's disease progression.", "journal": "npj Parkinson's Disease", "details": "2022;8(1):143."}, {"year": 2022, "featured": false, "authors": "Muse ED, Chen SF, Liu S, Fernandez B, Schrader B, Molparia B, et al.", "title": "Impact of polygenic risk communication: an observational mobile application-based coronary artery disease study.", "journal": "npj Digital Medicine", "details": "2022;5(1):30."}, {"year": 2022, "featured": false, "authors": "de Crécy-Lagard V, Amorin de Hegedus R, Arighi C, Babor J, Bateman A, Blaby I, et al.", "title": "A roadmap for the functional annotation of protein families: a community perspective.", "journal": "Database (Oxford University Press)", "details": "2022."}, {"year": 2022, "featured": false, "authors": "Bhatt IS, Wilson N, Dias R, Torkamani A", "title": "A genome-wide association study of tinnitus reveals shared genetic links to neuropsychiatric disorders.", "journal": "Scientific Reports", "details": "2022;12(1):22511."}, {"year": 2022, "featured": false, "authors": "Bhatt IS, Dias R, Wineinger N, Pratt S, Wang J, Washnik N, et al.", "title": "AudioChip: A deep phenotyping approach for deconstructing and quantifying audiological phenotypes of self-reported speech perception difficulties.", "journal": "Ear and Hearing", "details": "2022;43(3):1023-36."}, {"year": 2021, "featured": false, "authors": "Muse ED, Chen SF, Liu S, Fernandez B, Schrader B, Molparia B, et al.", "title": "Response to polygenic risk: results of the mygenerank mobile application-based coronary artery disease study.", "journal": "medRxiv", "details": "2021;2021-04."}, {"year": 2021, "featured": false, "authors": "Bhatt IS, Dias R, Torkamani A", "title": "Association analysis of candidate gene polymorphisms and tinnitus in young musicians.", "journal": "Otology & Neurotology", "details": "2021;42(9):e1203-12."}, {"year": 2020, "featured": true, "authors": "Norgeot B, Quer G, Beaulieu-Jones BK, Torkamani A, Dias R, Gianfrancesco M, et al.", "title": "Minimum information about clinical artificial intelligence modeling: the MI-CLAIM checklist.", "journal": "Nature Medicine", "details": "2020;26(9):1320-4."}, {"year": 2020, "featured": false, "authors": "Simão TL, Utz LR, Dias R, Giongo A, Triplett EW, Eizirik E", "title": "Remarkably complex microbial community composition in bromeliad tank waters revealed by eDNA metabarcoding.", "journal": "Journal of Eukaryotic Microbiology", "details": "2020;67(5):593-607."}, {"year": 2020, "featured": false, "authors": "Heimark RL, Guest K, Ware V, Hernandez K, Rheinheimer B, Patnode JM, et al.", "title": "Abstract C049: A common microRNA-flanking variant (rs13136737) in hsa-miR-302/367 affects risk of prostate cancer progression in young men.", "journal": "Cancer Epidemiology, Biomarkers & Prevention", "details": "2020;29(6_Supplement_2):C049."}, {"year": 2020, "featured": false, "authors": "Chen SF, Dias R, Evans D, Salfati EL, Liu S, Wineinger NE, et al.", "title": "Genotype imputation and variability in polygenic risk score estimation.", "journal": "Genome Medicine", "details": "2020;12:1-13."}, {"year": 2020, "featured": false, "authors": "Bhatt IS, Dias R, Washnik N, Wang J, Guthrie O, Skelton M, et al.", "title": "Association analysis of candidate gene polymorphisms and audiometric measures of noise-induced hearing loss in young musicians.", "journal": "Otology & Neurotology", "details": "2020;41(5):e538-47."}, {"year": 2019, "featured": true, "authors": "Dias R, Torkamani A", "title": "Artificial intelligence in clinical and genomic diagnostics.", "journal": "Genome Medicine", "details": "2019;11(1):70."}, {"year": 2019, "featured": false, "authors": "Van Niekerk CJ, Wineinger N, Dias R, Torkamani A, Muse ED", "title": "Performance Comparison of Polygenic Risk Scores for Atrial Fibrillation Among Ethnicities in the Multi-Ethnic Study of Atherosclerosis.", "journal": "Circulation", "details": "2019;140(Suppl_1):A15815."}, {"year": 2019, "featured": false, "authors": "Hlavacek WS, Csicsery-Ronay JA, Baker LR, Ramos Álamo M del C, Ionkov A, Mitra ED, et al.", "title": "A step-by-step guide to using BioNetFit.", "journal": "Modeling Biomolecular Site Dynamics: Methods and Protocols", "details": "2019;391-419."}, {"year": 2019, "featured": false, "authors": "Dörr de Quadros P, R. Martin A, Zhalnina K, Dias R, Giongo A, Fulthorpe R, et al.", "title": "Lablab purpureus influences soil fertility and microbial diversity in a tropical maize-based no-tillage system.", "journal": "Soil Systems", "details": "2019;3(3):50."}, {"year": 2018, "featured": false, "authors": "Mitra ED, Dias R, Posner RG, Hlavacek WS", "title": "Using both qualitative and quantitative data in parameter identification for systems biology models.", "journal": "Nature Communications", "details": "2018;9(1):3901."}, {"year": 2017, "featured": false, "authors": "Simão TL, Borges AG, Gano KA, Davis-Richardson AG, Brown CT, Fagen JR, et al.", "title": "Characterization of ciliate diversity in bromeliad tank waters from the Brazilian Atlantic Forest.", "journal": "European Journal of Protistology", "details": "2017;61:359-65."}, {"year": 2017, "featured": false, "authors": "Dias R, Manny A, Kolaczkowski O, Kolaczkowski B", "title": "Convergence of domain architecture, structure, and ligand affinity in animal and plant RNA-binding proteins.", "journal": "Molecular Biology and Evolution", "details": "2017;34(6):1429-44."}, {"year": 2017, "featured": false, "authors": "Dias R, Kolaczkowski B", "title": "Improving the accuracy of high-throughput protein-protein affinity prediction may require better training data.", "journal": "BMC Bioinformatics", "details": "2017;18:7-18."}, {"year": 2017, "featured": false, "authors": "de Azambuja AO, Bücker F, de Quadros PD, Zhalnina K, Dias R, Vacaro BB, et al.", "title": "Microbial community composition in Brazilian stored diesel fuel of varying sulfur content, using high-throughput sequencing.", "journal": "Fuel", "details": "2017;189:340-9."}, {"year": 2016, "featured": false, "authors": "Lai KK, Davis-Richardson AG, Dias R, Triplett EW", "title": "Identification of the genes required for the culture of Liberibacter crescens, the closest cultured relative of the Liberibacter plant pathogens.", "journal": "Frontiers in Microbiology", "details": "2016;7:547."}, {"year": 2016, "featured": false, "authors": "Davis-Richardson AG, Russell JT, Dias R, McKinlay AJ, Canepa R, Fagen JR, et al.", "title": "Integrating DNA methylation and gene expression data in the development of the soybean-Bradyrhizobium N2-fixing symbiosis.", "journal": "Frontiers in Microbiology", "details": "2016;7:518."}, {"year": 2016, "featured": false, "authors": "Davis-Richardson AG, Russell JT, Dias R, McKinlay AJ, Canepa R, Fagen JR, et al.", "title": "Corrigendum: integrating DNA methylation and gene expression data in the development of the soybean-Bradyrhizobium N2-fixing symbiosis.", "journal": "Frontiers in Microbiology", "details": "2016;7:952."}, {"year": 2015, "featured": false, "authors": "Zhalnina K, Dias R, de Quadros PD, Davis-Richardson A, Camargo FA, Clark IM, et al.", "title": "Soil pH determines microbial diversity and composition in the park grass experiment.", "journal": "Microbial Ecology", "details": "2015;69:395-406."}, {"year": 2015, "featured": false, "authors": "Zere TR, Vakulskas CA, Leng Y, Pannuri A, Potts AH, Dias R, et al.", "title": "Genomic targets and features of BarA-UvrY (-SirA) signal transduction systems.", "journal": "PLOS ONE", "details": "2015;10(12):e0145035."}, {"year": 2015, "featured": false, "authors": "Luisa W, Letícia T, Francielle B, Raquel D, Patricia D, Kateryna Z, et al.", "title": "Culture-independent analysis of bacterial diversity during bioremediation of soil contaminated with a diesel-biodiesel blend (B10).", "journal": "Journal of Bioremediation and Biodegradation", "details": "2015;6(9):1891-901."}, {"year": 2015, "featured": false, "authors": "Dias R, Kolaczkowski B", "title": "Different combinations of atomic interactions predict protein-small molecule and protein-DNA/RNA affinities with similar accuracy.", "journal": "Proteins: Structure, Function, and Bioinformatics", "details": "2015;83(11):2100-14."}, {"year": 2014, "featured": false, "authors": "Zhalnina KV, Dias R, Leonard MT, Dorr de Quadros P, Camargo FA, Drew JC, et al.", "title": "Genome sequence of Candidatus Nitrososphaera evergladensis from group I.1b enriched from Everglades soil reveals novel genomic features of the ammonia-oxidizing archaea.", "journal": "PLOS ONE", "details": "2014;9(7):e101648."}, {"year": 2014, "featured": false, "authors": "Dias R, Xavier M, Rossi F, Neves M, Lange T, Giongo A, et al.", "title": "MPI-blastn and NCBI-TaxCollector: Improving metagenomic analysis with high performance classification and wide taxonomic attachment.", "journal": "Journal of Bioinformatics and Computational Biology", "details": "2014."}, {"year": 2014, "featured": false, "authors": "Davis-Richardson AG, Ardissone AN, Dias R, Simell V, Leonard MT, Kemppainen KM, et al.", "title": "Bacteroides dorei dominates gut microbiome prior to autoimmunity in Finnish children at high risk for type 1 diabetes.", "journal": "Frontiers in Microbiology", "details": "2014;5:678."}, {"year": 2012, "featured": false, "authors": "Dias R, De Rose CA, Gomes ATA, Fagundes NJ", "title": "Optimizing the Execution of Statistical Simulations for Human Evolution in Hyper-threaded Multicore Architectures.", "journal": "IEEE 26th International IPDPSW", "details": "2012;699-705."}, {"year": 2009, "featured": false, "authors": "Timmers LFSM, Caceres RA, Dias R, Basso LA, Santos DS, de Azevedo Jr WF", "title": "Molecular modeling, dynamics and docking studies of Purine Nucleoside Phosphorylase from Streptococcus pyogenes.", "journal": "Biophysical Chemistry", "details": "2009;142(1-3):7-16."}, {"year": 2009, "featured": false, "authors": "de Azevedo Junior WF, Dias R, Macedo Timmers LFS, Pauli I, Caceres RA, Pereira Soares MB", "title": "Bioinformatics tools for screening of antiparasitic drugs.", "journal": "Current Drug Targets", "details": "2009;10(3):232-9."}, {"year": 2008, "featured": false, "authors": "Timmers LFSM, Caceres RA, Vivan AL, Gava LM, Dias R, Ducati RG, et al.", "title": "Structural studies of human purine nucleoside phosphorylase: towards a new specific empirical scoring function.", "journal": "Archives of Biochemistry and Biophysics", "details": "2008;479(1):28-38."}, {"year": 2008, "featured": false, "authors": "Dias R, Macedo Timmers LFS, Caceres RA, de Azevedo Jr WF", "title": "Evaluation of molecular docking using polynomial empirical scoring functions.", "journal": "Current Drug Targets", "details": "2008;9(12):1062-70."}, {"year": 2008, "featured": false, "authors": "Dias R, de Azevedo Jr WF", "title": "Molecular docking algorithms.", "journal": "Current Drug Targets", "details": "2008;9(12):1040-7."}, {"year": 2008, "featured": false, "authors": "de Azevedo Jr WF, Dias R", "title": "Evaluation of ligand-binding affinity using polynomial empirical scoring functions.", "journal": "Bioorganic & Medicinal Chemistry", "details": "2008;16(20):9378-82."}, {"year": 2008, "featured": false, "authors": "de Azevedo Jr WF, Dias R", "title": "Experimental approaches to evaluate the thermodynamics of protein-drug interactions.", "journal": "Current Drug Targets", "details": "2008;9(12):1071-6."}, {"year": 2008, "featured": false, "authors": "de Azevedo Jr WF, Dias R", "title": "Computational methods for calculation of ligand-binding affinity.", "journal": "Current Drug Targets", "details": "2008;9(12):1031-9."}, {"year": 2008, "featured": false, "authors": "Caceres RA, Timmers LFS, Dias R, Basso LA, Santos DS, de Azevedo Jr WF", "title": "Molecular modeling and dynamics simulations of PNP from Streptococcus agalactiae.", "journal": "Bioorganic & Medicinal Chemistry", "details": "2008;16(9):4984-93."}, {"year": 2008, "featured": false, "authors": "Barcellos GB, Pauli I, Caceres RA, Macedo Timmers LFS, Dias R, de Azevedo Jr WF", "title": "Molecular modeling as a tool for drug discovery.", "journal": "Current Drug Targets", "details": "2008;9(12):1084-91."}];
+    let activeFilter = 'featured';
+    const pubList = document.getElementById('pubList');
+    const pubCount = document.getElementById('pubCount');
+    const pubSearch = document.getElementById('pubSearch');
+
+    function renderPubs() {
+      const q = pubSearch.value.trim().toLowerCase();
+      const filtered = publications.filter(p => {
+        if (q) {
+          const hay = (p.title + ' ' + p.authors + ' ' + p.journal + ' ' + p.year).toLowerCase();
+          return hay.includes(q);
+        }
+        if (activeFilter === 'featured') return p.featured;
+        if (activeFilter === '2025-2026') return p.year >= 2025;
+        if (activeFilter === '2022-2024') return p.year >= 2022 && p.year <= 2024;
+        if (activeFilter === 'earlier') return p.year <= 2021;
+        return true;
+      });
+
+      pubCount.textContent = `Showing ${filtered.length} of ${publications.length} publications`;
+      pubList.innerHTML = filtered.map(p => {
+        const scholarUrl = `https://scholar.google.com/scholar?q=${encodeURIComponent(p.title)}`;
+        return `
+          <article class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-blue-300 transition">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+              <span class="text-xs font-bold text-blue-700">${p.journal} • ${p.year}</span>
+              <a href="${scholarUrl}" target="_blank" rel="noopener" class="text-xs font-semibold text-slate-600 hover:text-blue-700">Find Paper &rarr;</a>
+            </div>
+            <h3 class="font-semibold text-navy-900 text-sm sm:text-base mb-1">${p.title}</h3>
+            <p class="text-xs text-slate-600">${p.authors}. <span class="text-slate-500">${p.details}</span></p>
+          </article>
+        `;
+      }).join('');
+    }
+
+    document.querySelectorAll('.pub-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.filter;
+        pubSearch.value = '';
+        document.querySelectorAll('.pub-btn').forEach(b => {
+          b.className = 'pub-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200';
+        });
+        btn.className = 'pub-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-navy-900 text-white';
+        renderPubs();
+      });
+    });
+    pubSearch.addEventListener('input', renderPubs);
+    renderPubs();
+  </script>
+</body>
+</html>
